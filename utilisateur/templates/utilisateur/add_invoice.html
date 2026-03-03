@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center">ajoute d'un invoices</h3>
+<form class="m-5" method="post">
+    {% csrf_token %}
+    <div class="row justify-content-center">
+        <div class="form-group col-md-4  m-2">
+            <label class="m-2" for="customer" class="label">Customer:</label>
+            <select name="customer" class="form-control" required>
+                <option>selctionner un client</option>
+                {% if customers %}
+                    {% for customer in customers %}
+                    <option value={{customer.id}}>{{customer.name}}</option>
+                    {% endfor %}
+                {% endif %}
+            <select>
+        </div>
+        <div class="form-group col-md-4 m-2">
+            <label class="m-2" for="type" class="label">Type:</label>
+            <select name="type" class="form-control" required>
+                <option>selctionner un type</option>
+                <option value="R">Recu</option>
+                <option value="P">Proforma</option>
+                <option value="F">Facture</option>
+                   
+            <select>
+        </div>
+
+    </div>
+
+    <div id="wrapper">
+
+        <div class="row justify-content-center">
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="name-1">#1 Nom de l'article:</label>
+                <input type="text" class="form-control" name="article-name" id="name-1" required>  
+            </div>
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="quantite-1">Quantite:</label>
+                <input type="number" class="form-control" name="article-name" id="quantite-1" onchange="handleChangeSingleArticle(this.id)" required>  
+            </div>
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="price-1">Unit price:</label>
+                <input type="number" class="form-control" name="article-name"  id="price-1"  required>  
+            </div>
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="total-1">total:</label>
+                <input type="number" class="form-control" name="article-name" id="total-1" value="0"  required readonly>  
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="form-group col-md-6  m-2">
+            <label class="m-2" for="total">Total:</label>
+            <input class="form-control" type="decimal" id="total" readonly value="0">
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        <div class="form-group col-md-2  m-2">
+            <input type="submit" class="btn btn-primary" value="enregistrer">  
+        </div>
+        <div class="form-group col-md-2  m-2">
+            <input type="reset" class="btn btn-secondary" value="effacer">  
+        </div>
+    </div>
+     <div class="row justify-content-center ">
+            <button id="btn-add" class="btn btn-outline-primary w-50">ajouter une ligne</button>
+            <button id="btn-remove" class="btn btn-outline-warning w-50">retirer la ligne</button>
+    </div>
+
+</form>
+<script>
+$(document).on('click','#btn-add',function(){
+    var number = $('#wrapper').children().length + 1;
+    let formAdd = `
+        <div class="row justify-content-center">
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="name-${number}">#${number}Nom de l'article:</label>
+                <input type="text" class="form-control" name="article-name" id="article-${number}" required>  
+            </div>
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="quantite-${number}">Quantite:</label>
+                <input type="number" class="form-control" name="article-name" id="quantite-${number}" onchange="handleChangeSingleArticle(this.id)" required>  
+            </div>
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="price-${number}">Unit price:</label>
+                <input type="number" class="form-control" name="article-name" id="price-${number}" onchange="handleChangeSingleArticle(this.id)" required>  
+            </div>
+            <div class="form-group col-md-2  m-2">
+                <label class="m-2" for="total-${number}">total:</label>
+                <input type="number" class="form-control" name="article-name" id="total-${number}" value="0"  required readonly>  
+            </div>
+        </div>`;
+    $('#wrapper:last').append(formAdd);
+
+
+    //retirer une ligne
+
+    $(document).on('click','#btn-remove',function(){
+       let dernier = $('#wrapper').children().last().remove();
+
+    })
+
+    //fonction de somme automatique
+    function handleChangeSingleArticle(id){
+        let articleId = id.split('-')[1]; //permet de recuper l'id de l'article
+        let idQty = `#quantite-${articleId}`;
+        let unitId = `#price-${articleId}`;
+        let totalIdLine = `#total-${articleId}`;
+        console.log(articleId);
+
+        let totalLine = parseFloat($(idQty).val()) * parseFloat($(unitId).val());
+        $(totalIdLine).val(totalLine);
+        $('#total').val(parseFloat($('#total').val())+totalLine);
+    }
+    
+})
+
+
+</script>
+
+{% endblock content %}

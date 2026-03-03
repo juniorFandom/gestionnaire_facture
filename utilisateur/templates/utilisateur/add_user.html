@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+     <h3 class="m-5 text-center lg-dark"> Ajouter un client </h3>
+     
+    <form class="m-5" method="post">
+         {% csrf_token %}
+        <div class="row justify-content-center">
+            <div class="form-group col-md-4 m-2">
+                <label class="m-2" for="name">Nom</label>
+                <input class="form-control" type="text" name="Name" placeholder=" nom " required>
+            </div>
+            <div class="form-group col-md-4 m-2">
+                <label class="m-2" for="addresse">Addresse</label>
+                <input class="form-control" type="text" name="Addresse" placeholder=" addresse " required>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="form-group col-md-4 m-2">
+                <label class="m-2" for="name">Phone</label>
+                <input class="form-control" type="integer" name="Phone" placeholder=" numero de telephone " required>
+            </div>
+            <div class="form-group col-md-4 m-2">
+                <label class="m-2" for="name">Sexe</label>
+                <select class="form-control" name="Sexe" required>
+                    <option value="M">masculin</option>
+                    <option value="F">feminin</option>
+                </select>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="form-group col-md-4 m-2">
+                <label class="m-2" for="Age">Age</label>
+                <input class="form-control" type="integer" name="Age" placeholder="age">
+            </div>
+            <div class="form-group col-md-4 m-2">
+                <label class="m-2" for="Zip_code">Zip_code</label>
+                <input class="form-control" type="integer" name="Zip_code" placeholder="Zip_code" required>
+            </div>
+        </div>
+        <div class="row justify-content-center m-3">
+            <div class="form-group col-md-4 m-2">
+                <button type="submit" class="btn btn-primary">ajouter</button>
+            </div>
+             <div class="form-group col-md-4 m-2">
+                <button type="reset" class="btn btn-success">effacer</button>
+            </div>
+        </div>
+
+    </form>
+{% endblock %}

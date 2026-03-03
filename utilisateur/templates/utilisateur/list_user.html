@@ -1,0 +1,56 @@
+{% extends "base.html" %} {% block content %}
+<div class="row m-5 d-flex shadow-lg">
+  <div class="m-2">
+    <form class="row">
+      <input
+        type="text"
+        id="search_bar"
+        class="form-control w-75"
+        placeholder="rechercher un client ......"
+      />
+    </form>
+    <button
+      type="button"
+      class="btn btn-outline-primary btn-sm w-25 shadow-lg mt-4" data-toggle="modal" data-target="#myModal"
+    >
+    <a href="{% url 'add-user' %}">
+      ajouter un client
+    </a>
+    </button>
+  </div>
+  <div class="container mt-3">
+    <table class="table">
+      <thead class="thead-light">
+        <tr>
+          <th>#</th>
+          <th>nom</th>
+          <th>addresse</th>
+          <th>Telephone</th>
+          <th>sexe</th>
+          <th>age</th>
+          <th>action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if customers %} 
+            {% for customer in customers %}
+                <tr>
+                    <td>{{customer.zip_code}}</td>
+                    <td>{{customer.name}}</td>
+                    <td>{{customer.addresse}}</td>
+                    <td>{{customer.phone}}</td>
+                    <td>{{customer.sex}}</td>
+                    <td>{{customer.age}}</td>
+                    <td><a href="#">modifier</a>
+                        <a href="#">supprimer</a> 
+                    </td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr> aucun client trouver.....</tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+{% endblock %}
