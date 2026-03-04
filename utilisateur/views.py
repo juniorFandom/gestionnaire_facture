@@ -61,7 +61,9 @@ def add_invoice(request):
     context = {
         "customers":customers
     }
+    print(request)
     return render (request,"utilisateur/add_invoice.html",context)
 
 def add_article(request):
+    
     return render(request,"utilisateur/add_article.html")

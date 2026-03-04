@@ -95,29 +95,25 @@ $(document).on('click','#btn-add',function(){
         </div>`;
     $('#wrapper:last').append(formAdd);
 
-
-    //retirer une ligne
-
-    $(document).on('click','#btn-remove',function(){
-       let dernier = $('#wrapper').children().last().remove();
-
-    })
-
-    //fonction de somme automatique
-    function handleChangeSingleArticle(id){
-        let articleId = id.split('-')[1]; //permet de recuper l'id de l'article
-        let idQty = `#quantite-${articleId}`;
-        let unitId = `#price-${articleId}`;
-        let totalIdLine = `#total-${articleId}`;
-        console.log(articleId);
-
-        let totalLine = parseFloat($(idQty).val()) * parseFloat($(unitId).val());
-        $(totalIdLine).val(totalLine);
-        $('#total').val(parseFloat($('#total').val())+totalLine);
-    }
-    
 })
 
+    //retirer une ligne
+$(document).on('click','#btn-remove',function(){
+    let dernier = $('#wrapper').children().last().remove();
+
+})
+//fonction de somme automatique
+function handleChangeSingleArticle(id){
+    let articleId = id.split('-')[1]; //permet de recuper l'id de l'article
+    let idQty = `#quantite-${articleId}`;
+    let unitId = `#price-${articleId}`;
+    let totalIdLine = `#total-${articleId}`;
+    console.log(articleId);
+
+    let totalLine = parseFloat($(idQty).val()) * parseFloat($(unitId).val());
+    $(totalIdLine).val(totalLine);
+    $('#total').val(parseFloat($('#total').val())+totalLine);
+}
 
 </script>
 
